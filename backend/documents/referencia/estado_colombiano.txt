@@ -1,0 +1,291 @@
+=== FUNCIONAMIENTO DEL ESTADO COLOMBIANO ===
+tipo: referencia
+subtipo: estructura_estado
+fuente: Constitución Política de Colombia (1991) y normativa vigente
+proposito_rag: Contexto institucional para evaluar la viabilidad de propuestas
+              presidenciales. Explica qué puede hacer el Ejecutivo solo, qué
+              requiere aprobación del Congreso, qué exige reforma constitucional,
+              y cuáles son los límites fiscales del Estado.
+ultima_actualizacion: 2026-06-15
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN 1 — MARCO CONSTITUCIONAL BÁSICO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Colombia es una república unitaria, descentralizada y con autonomía de sus
+entidades territoriales (Art. 1, CP 1991). El poder público se divide en tres
+ramas independientes: Ejecutiva, Legislativa y Judicial. Existen además órganos
+de control autónomos y organismos electorales.
+
+El presidente gobierna por períodos de cuatro años sin reelección inmediata
+(Art. 190-197 CP). El período 2026-2030 comenzará el 7 de agosto de 2026.
+
+Mecanismo de reforma constitucional: Una reforma a la Constitución requiere
+aprobación por el Congreso en dos períodos legislativos ordinarios consecutivos,
+o mediante Asamblea Constituyente convocada por referendo. Las propuestas que
+impliquen modificar derechos fundamentales, la estructura del Estado o el modelo
+económico generalmente exigen reforma constitucional, no solo legislación ordinaria.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN 2 — RAMA EJECUTIVA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+El Presidente de la República es jefe de Estado, jefe de Gobierno y suprema
+autoridad administrativa. Sus funciones incluyen: nombrar y separar ministros,
+dirigir las relaciones internacionales, conservar el orden público, ejecutar
+las leyes, y presentar el proyecto de Presupuesto General de la Nación (PGN).
+
+Lo que el Ejecutivo puede hacer SIN aprobación del Congreso:
+- Expedir decretos reglamentarios de leyes existentes
+- Reorganizar entidades del orden nacional por decreto
+- Nombrar y remover ministros y directores de entidades
+- Priorizar el gasto dentro del PGN ya aprobado
+- Negociar y firmar tratados internacionales (que luego requieren ratificación)
+- Declarar estado de emergencia económica o social (temporal, máximo 90 días/año)
+
+Lo que el Ejecutivo SIEMPRE requiere del Congreso:
+- Aprobación del PGN (Presupuesto General de la Nación) cada año
+- Creación de nuevos impuestos o modificación de los existentes
+- Creación de nuevas entidades del Estado con personería jurídica
+- Autorización para contratar empréstitos que afecten la deuda pública
+- Reformas al Código Civil, Penal, Laboral u otros códigos
+- Expedición de leyes estatutarias (derechos fundamentales, mecanismos de
+  participación, administración de justicia, estados de excepción)
+
+Ministerios del Gobierno Nacional (18 en total):
+Interior, Relaciones Exteriores, Hacienda y Crédito Público, Justicia y
+del Derecho, Defensa Nacional, Agricultura y Desarrollo Rural, Salud y
+Protección Social, Trabajo, Minas y Energía, Comercio Industria y Turismo,
+Educación Nacional, Ambiente y Desarrollo Sostenible, Vivienda Ciudad y
+Territorio, Tecnologías de la Información y las Comunicaciones, Transporte,
+Cultura, Ciencia Tecnología e Innovación, Deporte.
+
+Entidades clave del sector central:
+- DNP (Departamento Nacional de Planeación): formula el Plan Nacional de
+  Desarrollo (PND), que debe ser aprobado por el Congreso en los primeros
+  6 meses del gobierno.
+- DIAN: administra los tributos nacionales y el comercio exterior.
+- DANE: estadísticas oficiales del Estado.
+- Banco de la República (Banrep): banco central autónomo, independiente del
+  Ejecutivo. Maneja la política monetaria y cambiaria. El gobierno NO puede
+  ordenarle al Banrep emitir dinero ni fijar tasas de interés.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN 3 — RAMA LEGISLATIVA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+El Congreso de la República está compuesto por el Senado (108 senadores) y
+la Cámara de Representantes (188 representantes). Los congresistas son elegidos
+por períodos de cuatro años coincidentes con el período presidencial.
+
+Tipos de ley según su dificultad de aprobación:
+- Ley ordinaria: mayoría simple de los asistentes.
+- Ley orgánica (presupuesto, ordenamiento territorial, planeación): mayoría
+  absoluta de los miembros de cada cámara.
+- Ley estatutaria (derechos fundamentales, mecanismos de participación,
+  administración de justicia): mayoría absoluta + revisión previa de la Corte
+  Constitucional + no puede tramitarse en años de elecciones.
+- Reforma constitucional por acto legislativo: aprobación en dos períodos
+  legislativos ordinarios consecutivos.
+
+El Plan Nacional de Desarrollo (PND): es el instrumento de planificación del
+gobierno. Define metas, estrategias e inversiones para el cuatrienio. Debe
+presentarse al Congreso dentro de los 6 meses siguientes a la posesión del
+presidente y aprobarse con mayoría simple. Si el Congreso no lo aprueba en
+ese plazo, el gobierno puede adoptarlo por decreto.
+
+Implicación para propuestas electorales: muchas promesas de campaña dependen
+de que el Congreso las apruebe. Un gobierno con minoría parlamentaria enfrenta
+dificultades para implementar reformas estructurales. Las coaliciones de gobierno
+son determinantes para la gobernabilidad legislativa.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN 4 — RAMA JUDICIAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Corte Constitucional: revisa la constitucionalidad de las leyes. Puede tumbar
+cualquier ley aprobada por el Congreso o decreto del Ejecutivo que viole la
+Constitución. Su fallo es definitivo y de obligatorio cumplimiento.
+
+Corte Suprema de Justicia: máximo tribunal de la jurisdicción ordinaria
+(civil, penal, laboral, agrario, familia).
+
+Consejo de Estado: máximo tribunal de la jurisdicción contencioso-administrativa.
+Revisa actos del Estado y decide sobre su legalidad.
+
+Fiscalía General de la Nación: investiga y acusa penalmente. Es autónoma del
+Ejecutivo (el fiscal no puede ser removido por el presidente).
+
+Consejo Superior de la Judicatura / Comisión Nacional de Disciplina Judicial:
+gobierna la rama judicial y ejerce el control disciplinario de jueces y abogados.
+
+JEP (Jurisdicción Especial para la Paz): tribunal de justicia transicional
+creado por el Acuerdo de Paz de 2016. Juzga delitos cometidos en el marco del
+conflicto armado hasta el 1 de diciembre de 2016.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN 5 — ÓRGANOS DE CONTROL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Contraloría General de la República: control fiscal del Estado. Vigila el uso
+de los recursos públicos. Puede imponer sanciones fiscales y declarar
+responsabilidad fiscal a servidores y particulares que causen daño al patrimonio
+del Estado.
+
+Procuraduría General de la Nación: control disciplinario de los servidores
+públicos. Puede suspender o destituir funcionarios, incluidos elegidos
+popularmente (con limitaciones tras fallo de la Corte IDH - caso Petro 2021).
+Interviene en procesos judiciales como representante de la sociedad.
+
+Defensoría del Pueblo: protege los derechos fundamentales de los ciudadanos.
+Puede interponer acciones de tutela en nombre de personas que no puedan
+hacerlo directamente. No tiene poder sancionatorio.
+
+Consejo Nacional Electoral (CNE): regula, inspecciona y vigila la actividad
+de los partidos políticos y las campañas electorales. Investiga posibles
+violaciones al régimen electoral.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN 6 — ORGANIZACIÓN TERRITORIAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Colombia tiene 32 departamentos y el Distrito Capital (Bogotá). Los
+gobernadores y alcaldes son elegidos popularmente y tienen autonomía
+administrativa y presupuestal relativa.
+
+El gobierno nacional NO puede dar órdenes directas a gobernadores ni
+alcaldes en materias de su competencia (principio de autonomía territorial).
+Puede condicionar transferencias de recursos (Sistema General de Participaciones)
+al cumplimiento de estándares, pero no puede reemplazar decisiones de entes
+territoriales en salud, educación, servicios públicos locales y ordenamiento
+territorial.
+
+Sistema General de Participaciones (SGP): transferencias automáticas del
+gobierno nacional a departamentos y municipios para financiar educación,
+salud, agua potable y propósito general. En 2025 representó aproximadamente
+el 25% del gasto del Gobierno Nacional Central.
+
+Regalías (SGR): recursos provenientes de la explotación de recursos naturales
+no renovables, distribuidos entre todos los departamentos y municipios según
+criterios de equidad. El gobierno central no puede apropiarse de ellos
+unilateralmente.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN 7 — PROCESO PRESUPUESTAL Y RESTRICCIONES FISCALES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Presupuesto General de la Nación (PGN): el Ejecutivo presenta el proyecto
+al Congreso antes del 29 de julio de cada año. El Congreso debe aprobarlo
+antes del 20 de octubre. Si no lo aprueba, rige el presupuesto del año anterior
+con ajustes por inflación.
+
+Marco Fiscal de Mediano Plazo (MFMP): documento que el gobierno presenta
+cada año al Congreso (en junio). Define el escenario fiscal para los próximos
+10 años: ingresos esperados, gasto, deuda, y cumplimiento de la regla fiscal.
+No es vinculante pero es la referencia oficial de lo que el Estado puede gastar.
+
+Regla Fiscal (Ley 2155 de 2021): obliga al gobierno a mantener un déficit
+fiscal estructural máximo del 1% del PIB para 2027 en adelante. El Comité
+Autónomo de la Regla Fiscal (CARF) verifica el cumplimiento. Incumplir la
+regla fiscal puede disparar alertas de las calificadoras de riesgo y encarecer
+la deuda.
+
+Deuda pública: en 2025, la deuda bruta del Gobierno Nacional Central superó
+el 60% del PIB. El servicio de la deuda (pago de intereses y amortizaciones)
+consume aproximadamente el 22-25% del PGN, lo que limita el margen de gasto
+en nuevos programas sin aumentar impuestos o recortar otros rubros.
+
+Implicación para propuestas electorales: cualquier propuesta que implique
+gasto adicional significativo debe explicar su fuente de financiación:
+nuevos impuestos (requieren ley), reasignación del gasto existente (política),
+o deuda adicional (puede incumplir la regla fiscal y deteriorar el perfil
+crediticio del país).
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN 8 — MECANISMOS DE PARTICIPACIÓN CIUDADANA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Referendo: puede ser aprobatorio (para ratificar una ley o reforma
+constitucional) o derogatorio (para revocar una ley). Requiere que lo
+soliciten al menos el 5% del censo electoral, y que en la votación
+participe al menos el 25% del mismo. Puede ser convocado por el gobierno,
+el Congreso o los ciudadanos.
+
+Consulta popular: el presidente o los gobernadores/alcaldes pueden someter
+una pregunta de trascendencia nacional, departamental o municipal a
+consideración del pueblo. No tiene el mismo efecto vinculante que un referendo
+constitucional.
+
+Iniciativa legislativa popular: los ciudadanos (mínimo el 5% del censo)
+pueden presentar proyectos de ley al Congreso.
+
+Revocatoria del mandato: los ciudadanos pueden revocar el mandato de
+gobernadores y alcaldes (no del presidente).
+
+Acción de tutela: mecanismo constitucional para la protección inmediata de
+derechos fundamentales. Cualquier ciudadano puede interponerla ante cualquier
+juez. El fallo debe proferirse en 10 días.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN 9 — SISTEMA ELECTORAL Y DE PARTIDOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Elecciones presidenciales: sistema de doble vuelta. Si ningún candidato
+obtiene más del 50% de los votos válidos en primera vuelta, los dos más
+votados pasan a segunda vuelta tres semanas después.
+
+Financiación de campañas: el CNE fija topes de gasto. Los partidos reciben
+financiación estatal (reposición de votos) y pueden recibir donaciones
+privadas dentro de los límites legales. Las campañas deben rendir cuentas
+al CNE.
+
+Umbral de partidos: los partidos que no superen el 3% del total de votos
+válidamente emitidos en las elecciones de Cámara de Representantes pierden
+su personería jurídica.
+
+Sistema de coaliciones: la gobernabilidad legislativa depende de coaliciones.
+Un gobierno minoritario (sin mayoría en el Congreso) debe negociar cada
+reforma con otros partidos, lo que puede modificar sustancialmente los
+contenidos y plazos de implementación de las propuestas de campaña.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECCIÓN 10 — LIMITACIONES PRÁCTICAS PARA IMPLEMENTAR PROPUESTAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Capacidad institucional: el Estado colombiano tiene limitaciones de capacidad
+de ejecución. Históricamente, el subejercicio presupuestal (no gastar lo
+aprobado por falta de capacidad técnica o logística) ha sido un problema
+recurrente, especialmente en inversión pública y programas sociales nuevos.
+
+Tiempo de implementación: las reformas estructurales (pensiones, salud,
+tributaria, educativa) típicamente toman entre 1 y 3 años desde su aprobación
+hasta su implementación efectiva, dado que requieren reglamentación, creación
+de infraestructura institucional y adaptación del aparato estatal.
+
+Dependencia de coaliciones: el partido o movimiento del presidente raramente
+tiene mayoría propia en el Congreso. La implementación del programa de gobierno
+depende de mantener coaliciones estables, lo que exige negociación y
+frecuentemente implica modificar las propuestas originales.
+
+Control constitucional: la Corte Constitucional puede tumbar leyes que
+contradigan la Constitución. Históricamente ha revisado reformas tributarias,
+pensionales, de salud y laborales, en algunos casos declarándolas inexequibles
+total o parcialmente.
+
+Autonomía del Banco de la República: la política monetaria (tasas de interés,
+encajes, emisión de dinero) es competencia exclusiva del Banrep, cuyos
+directores son designados por períodos escalonados independientes del
+período presidencial. El gobierno no puede instruirle al Banrep que baje tasas
+ni que financie el gasto público.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FUENTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- Constitución Política de Colombia (1991) — secretariasenado.gov.co
+- Ley 2155 de 2021 (Regla Fiscal) — minhacienda.gov.co
+- Marco Fiscal de Mediano Plazo 2025 — minhacienda.gov.co
+- CARF — Informe al Congreso, abril 2026
+- Departamento Nacional de Planeación (DNP) — dnp.gov.co
+- Presidencia de la República — presidencia.gov.co
+- Función Pública — funcionpublica.gov.co
