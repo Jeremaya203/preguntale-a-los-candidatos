@@ -15,6 +15,9 @@ from dotenv import load_dotenv
 from groq import Groq
 from search import HybridSearch
 from terminos_juridicos import TERMINOS
+from services.viabilidad_service import ViabilidadService
+from schemas.viabilidad import ViabilidadRequest
+from routers.viabilidad import router as viabilidad_router, get_viabilidad_service
 
 load_dotenv(pathlib.Path(__file__).parent / ".env")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
@@ -164,6 +167,41 @@ def is_disinfo_query(query: str) -> bool:
     q = query.lower()
     return any(kw in q for kw in FC_KEYWORDS)
 
+# ─── Detección de intent de VIABILIDAD (para redirigir /chat) ──────────────
+# Triggers CONSERVADORES: solo disparan con intención muy explícita de evaluar
+# si una propuesta es factible. NO deben robar preguntas del flujo RAG normal
+# ("¿qué propone sobre...", "¿cuál es la posición de...", "compara...").
+VIAB_KEYWORDS = [
+    "es viable", "es factible", "puede hacer eso", "tiene presupuesto",
+    "es posible implementar", "puede cumplir", "como financiaria",
+    "cómo financiaría", "como financiaría", "cómo financiaria",
+    "hay plata para", "lo puede hacer solo", "necesita el congreso",
+    "viabilidad de",
+]
+
+def is_viabilidad_query(query: str) -> bool:
+    q = query.lower()
+    return any(kw in q for kw in VIAB_KEYWORDS)
+
+def detect_candidato_viab(query: str, filtro: Optional[str]) -> Optional[str]:
+    """
+    Devuelve 'cepeda' | 'espriella' | None para el ViabilidadService.
+    El filtro explícito del UI manda; si no, se infiere del texto. Si es
+    ambiguo o no hay candidato, devuelve None (→ no se redirige, chat normal).
+    """
+    if filtro == "ivan-cepeda":
+        return "cepeda"
+    if filtro == "abelardo":
+        return "espriella"
+    q = query.lower()
+    cep = ("cepeda" in q) or ("jaguar" in q)
+    esp = ("espriella" in q) or ("abelardo" in q) or ("el tigre" in q)
+    if cep and not esp:
+        return "cepeda"
+    if esp and not cep:
+        return "espriella"
+    return None
+
 # Límites configurables por env var (ajustables sin re-desplegar código).
 # El tope que realmente acota el costo a Groq es MAX_TOTAL_LEN (suma de todo el
 # historial); el por-mensaje es generoso porque las respuestas del asistente
@@ -254,6 +292,29 @@ async def guard(request: Request):
         for k in [k for k, v in _rate_hits.items() if not v]:
             _rate_hits.pop(k, None)
 
+# ─── Módulo de viabilidad (POST /api/viabilidad) ──────────────────────────
+# Reutiliza los singletons existentes: el motor HybridSearch y el cliente Groq
+# SÍNCRONO (no se crea un segundo cliente de ChromaDB ni de Groq). El provider
+# se evalúa por petición, así que respeta la carga diferida del motor (que se
+# inicializa en un hilo aparte) y devuelve 503 si aún no está listo.
+def _provide_viabilidad_service() -> ViabilidadService:
+    if not search_engine:
+        raise HTTPException(503, "Motor de búsqueda aún cargando. Intenta en unos segundos.")
+    if not groq_client:
+        raise HTTPException(500, "GROQ_API_KEY no configurada")
+    return ViabilidadService(
+        search_engine,
+        groq_client,
+        model=GROQ_MODEL,   # mismo modelo centralizado que /chat y /analyze
+        n_propuesta=int(os.getenv("VIABILIDAD_N_PROPUESTA", "5")),
+        n_referencia=int(os.getenv("VIABILIDAD_N_REFERENCIA", "8")),
+    )
+
+app.dependency_overrides[get_viabilidad_service] = _provide_viabilidad_service
+# Mismo guard (secreto compartido + rate-limit) que /chat y /analyze: el endpoint
+# gasta tokens de Groq, así que se protege igual contra abuso del backend público.
+app.include_router(viabilidad_router, dependencies=[Depends(guard)])
+
 async def _aiter_blocking(sync_gen_factory):
     """
     Ejecuta un generador SÍNCRONO (la iteración del stream de Groq, que es
@@ -331,6 +392,30 @@ async def chat(req: ChatRequest):
         raise HTTPException(400, "Sin mensajes")
 
     query = req.messages[-1].content.strip()
+
+    # ── Redirección a ANÁLISIS DE VIABILIDAD (intent explícito) ───────────
+    # Si la pregunta es claramente sobre si una propuesta es viable Y podemos
+    # identificar al candidato, devolvemos el análisis estructurado del
+    # ViabilidadService en vez del flujo RAG conversacional. El payload viaja
+    # como un marcador <!--VIABILIDAD:{json}--> (igual patrón que <!--SOURCES-->)
+    # para no romper el contrato de streaming text/plain del proxy/frontend.
+    # Cualquier fallo (ambigüedad, validación, error del LLM) cae al chat normal.
+    if is_viabilidad_query(query) and not is_disinfo_query(query):
+        vcand = detect_candidato_viab(query, req.candidato)
+        if vcand and 10 <= len(query) <= 500:
+            try:
+                vsvc = _provide_viabilidad_service()
+                vreq = ViabilidadRequest(propuesta=query, candidato=vcand)
+                analisis = await run_in_threadpool(vsvc.analizar, vreq)
+                payload = json.dumps(analisis.model_dump(), ensure_ascii=False)
+
+                async def _viab_stream():
+                    yield "<!--VIABILIDAD:" + payload + "-->"
+
+                return StreamingResponse(_viab_stream(),
+                                         media_type="text/plain; charset=utf-8")
+            except Exception:
+                logger.exception("Redirect de viabilidad falló; sigo con chat normal")
 
     # ── Detectar dimensión y cargar análisis precalculado ─────────────────
     detected_dim   = detect_dimension(query)

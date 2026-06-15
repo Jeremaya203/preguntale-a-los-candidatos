@@ -20,6 +20,10 @@ backend/*_patch.py
 backend/analyses_snapshot_*/
 backend/analyses_backup/
 
+# SPAs JS descargadas pendientes de re-exportar a PDF (ver _pending/README.md).
+# Trackeamos solo el README; los .html son shells sin contenido y pesan de más.
+backend/documents/_pending/*.html
+
 # Índice generado — se reconstruye en el deploy con indexer.py (ver railway.toml)
 backend/chroma_db/
 backend/bm25_index.pkl

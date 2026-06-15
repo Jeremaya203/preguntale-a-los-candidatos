@@ -34,6 +34,11 @@ python backend/main.py      # Dev server with uvicorn reload on port 8000
 ### Environment Variables
 - `backend/.env`: `GROQ_API_KEY=...` (required for LLM inference)
 - `frontend/.env.local`: `BACKEND_URL=http://localhost:8000` (defaults to this if unset)
+- **Public-backend protection** (optional; code is open source so security can't rely on obscurity):
+  - `BACKEND_SHARED_SECRET` — if set, `/chat` and `/analyze` require the `X-Internal-Secret` header (sent by the Vercel proxy when `BACKEND_SHARED_SECRET` is also set on the frontend). If unset, the check is skipped, so it doesn't break self-hosting or the current deploy. Set the **same value** on both Railway (backend) and Vercel (frontend).
+  - `RATE_LIMIT_PER_MIN` — per-IP requests/minute (default `30`), enforced in-memory respecting `X-Forwarded-For`.
+
+  Both are enforced by the shared `guard` FastAPI dependency in `main.py` (returns 401 on bad secret, 429 on rate-limit). This exists so nobody can exhaust `GROQ_API_KEY` by hitting the public backend directly — preserve it.
 
 ## Architecture
 
@@ -72,7 +77,8 @@ The `/analyze` endpoint follows the same dimension detection → pre-calc lookup
 | `backend/generar_analyses.py` | Batch regenerator for `analyses/<slug>.json` — retrieves real fragments via `HybridSearch` (candidate proposals + institutional viability docs) and synthesizes the mandatory 6-section structure via Groq. Grounded only on retrieved fragments (no external knowledge). Run `python backend/generar_analyses.py [slug ...]` (no args = all 12). It generates un-annotated text and then **auto-chains `anotar_analyses.py`** so the JSONs are never left without `{{term::explanation}}` markup (which would break frontend tooltips) |
 | `backend/anotar_analyses.py` | One-shot CLI that pre-annotates `analyses/*.json` with `{{term::explanation}}` markup (backs up originals to `analyses_backup/`) |
 | `backend/scraper_factcheck.py` | Downloads fact-checking articles → `documents/fact-checking/` (neutral sources only; `--balance` checks symmetry) |
-| `backend/scraper_analisis.py` | Downloads independent analysis articles → `documents/analisis-independientes/` |
+| `backend/scraper_analisis.py` | Downloads independent analysis articles (general press) → `documents/analisis-independientes/` |
+| `backend/scraper_viabilidad.py` | Downloads fiscal/economic **viability** analyses from neutral think tanks (Fedesarrollo, ANIF, Razón Pública…) → `documents/analisis-independientes/` (tipo=referencia). Complements `scraper_analisis.py`; scraped content is **unverified** — review for veracity, candidate balance, and relevance, then delete what doesn't serve before re-indexing |
 | `backend/analyses/*.json` | Pre-calculated analyses for 12 policy dimensions (already tooltip-annotated) |
 | `frontend/app/page.tsx` | Entire UI: chat tabs, candidate filter, streaming display |
 | `frontend/lib/parseTooltips.tsx` | Parses `{{term::explanation}}` markup in streamed text into `<LegalTooltip>` JSX (streaming-tolerant) |
@@ -100,7 +106,7 @@ Each stored chunk carries metadata: `title`, `source`, `tipo` (`candidato`/`refe
 `tipo` is inferred purely from the **first path segment** under `documents/` (`detect_metadata`):
 - `candidatos/ivan-cepeda/` → tipo=candidato, candidato=ivan-cepeda
 - `candidatos/abelardo/` → tipo=candidato, candidato=abelardo
-- `referencia/` → tipo=referencia (optionally `referencia/en/` for English docs)
+- `referencia/` → tipo=referencia (optionally `referencia/en/` for English docs). Subfolders are also referencia: `referencia/viabilidad/` holds the institutional fiscal/economic sources that ground the analyses (CARF, MFMP, DANE — see `generar_analyses.py`); `referencia/declaraciones/` holds candidate public declarations.
 - `fact-checking/<categoria>/` → tipo=fact-checking, categoria_fc = `contra_cepeda` | `contra_espriella` | `general`
 - `analisis-independientes/` → tipo=referencia (independent press coverage, treated as reference)
 

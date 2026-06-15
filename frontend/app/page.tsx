@@ -1,12 +1,13 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import { parseTooltips } from '@/lib/parseTooltips';
+import ViabilidadCard, { ViabilidadData } from '@/components/ViabilidadCard';
 
 type Screen    = 'welcome' | 'app';
 type Tab       = 'chat' | 'analyze';
 type Candidate = 'all' | 'ivan-cepeda' | 'abelardo';
 type CharState = 'idle' | 'thinking' | 'responding';
-interface Message { role:'user'|'assistant'; content:string; sources?: Source[]; }
+interface Message { role:'user'|'assistant'; content:string; sources?: Source[]; viabilidad?: ViabilidadData; }
 interface Source  { title:string; tipo:string; candidato:string; lang:string; }
 
 const CANDS = {
@@ -47,6 +48,16 @@ function parseSources(raw:string):{text:string;sources:Source[]}{
   const text=raw.slice(0,idx).trim();
   const json=raw.slice(idx+12,raw.lastIndexOf('-->'));
   try{return{text,sources:JSON.parse(json)}}catch{return{text,sources:[]}}
+}
+
+// El backend redirige preguntas de viabilidad enviando el análisis estructurado
+// como marcador <!--VIABILIDAD:{json}--> (mismo patrón que SOURCES). Lo parseamos
+// para renderizar <ViabilidadCard/> en vez del bubble de texto normal.
+function parseViabilidad(raw:string):ViabilidadData|null{
+  const idx=raw.indexOf('<!--VIABILIDAD:');
+  if(idx===-1) return null;
+  const json=raw.slice(idx+15,raw.lastIndexOf('-->'));
+  try{return JSON.parse(json) as ViabilidadData}catch{return null}
 }
 
 // ─── CharPanel ──────────────────────────────────────────────────────────────
@@ -391,10 +402,18 @@ function MainApp(){
         const{done,value}=await reader.read();
         if(done) break;
         fullRef.current+=decoder.decode(value,{stream:true});
-        setMessages(prev=>{const u=[...prev];u[u.length-1]={role:'assistant',content:fullRef.current};return u;});
+        // Si es una respuesta de viabilidad, no mostramos el JSON crudo mientras
+        // llega: dejamos el placeholder "procesando" hasta tener el objeto completo.
+        const isViab=fullRef.current.includes('<!--VIABILIDAD:');
+        setMessages(prev=>{const u=[...prev];u[u.length-1]={role:'assistant',content:isViab?'':fullRef.current};return u;});
       }
-      const{text:clean,sources}=parseSources(fullRef.current);
-      setMessages(prev=>{const u=[...prev];u[u.length-1]={role:'assistant',content:clean,sources};return u;});
+      const viab=parseViabilidad(fullRef.current);
+      if(viab){
+        setMessages(prev=>{const u=[...prev];u[u.length-1]={role:'assistant',content:'',viabilidad:viab};return u;});
+      }else{
+        const{text:clean,sources}=parseSources(fullRef.current);
+        setMessages(prev=>{const u=[...prev];u[u.length-1]={role:'assistant',content:clean,sources};return u;});
+      }
     }catch{
       setMessages(prev=>{const u=[...prev];u[u.length-1]={role:'assistant',content:'Error al conectar con el servidor.'};return u;});
     }finally{setLoading(false);setJagState('idle');setTigState('idle');}
@@ -605,6 +624,9 @@ function MainApp(){
                   <div key={i} className="fade-up" style={{display:'flex',
                     justifyContent:msg.role==='user'?'flex-end':'flex-start'}}>
                     <div style={{maxWidth:'92%',display:'flex',flexDirection:'column',gap:4}}>
+                      {msg.viabilidad?(
+                        <ViabilidadCard data={msg.viabilidad}/>
+                      ):(
                       <div style={{
                         padding: isMobile?'12px 14px':'10px 14px',
                         fontSize: isMobile?'14px':'13px',lineHeight:1.8,
@@ -619,6 +641,7 @@ function MainApp(){
                           </span>
                         ):null)}
                       </div>
+                      )}
                       {msg.role==='assistant'&&msg.sources&&<SourcesPanel sources={msg.sources}/>}
                     </div>
                   </div>

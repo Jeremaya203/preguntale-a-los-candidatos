@@ -48,10 +48,15 @@ npm run dev                            # http://localhost:3000
 | `BACKEND_SHARED_SECRET` | backend **y** frontend | Recomendada en prod. Si se define, el backend solo acepta peticiones del proxy. Mismo valor en ambos lados. `openssl rand -hex 32`. |
 | `ALLOWED_ORIGINS` | backend | Orígenes CORS permitidos (coma-separado). En prod: la URL de tu frontend. |
 | `RATE_LIMIT_PER_MIN` | backend | Peticiones por IP por minuto (default 30). |
+| `VIABILIDAD_N_PROPUESTA` / `VIABILIDAD_N_REFERENCIA` | backend | Fragmentos que recupera el análisis de viabilidad (default 5 / 8). Opcionales. |
 | `BACKEND_URL` | frontend | URL del backend (default `http://localhost:8000`). |
 
 > ⚠️ El backend es público. **Define `BACKEND_SHARED_SECRET`** (igual en Railway y Vercel)
 > para que nadie pueda llamar tu backend directamente y consumir tu cuota de Groq.
+
+> 🚀 **Checklist antes de ir a producción (Railway):** setear
+> `ALLOWED_ORIGINS=https://tu-app.vercel.app` — por defecto el CORS está en `*`
+> (cómodo para self-hosting, pero en prod debe restringirse al frontend real).
 
 ## 📚 Fuentes y créditos
 
