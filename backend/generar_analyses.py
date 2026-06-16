@@ -29,7 +29,7 @@ from search import HybridSearch
 BASE_DIR = pathlib.Path(__file__).parent
 load_dotenv(BASE_DIR / ".env")
 GROQ_MODEL = "meta-llama/llama-4-scout-17b-16e-instruct"
-VERSION    = "3.0"
+VERSION    = "4.0"   # v4: sección 4 de viabilidad en 4 dimensiones (fiscal/política/administrativa/judicial)
 
 # slug → (nombre visible, términos de búsqueda)
 DIMS = {
@@ -87,8 +87,26 @@ ESTRUCTURA = """Genera el análisis en Markdown con EXACTAMENTE estas secciones 
 ## 3. ¿Qué propone Abelardo de la Espriella?
 [Propuestas concretas SOLO de sus fragmentos. Mismo criterio.]
 
-## 4. ¿Qué tan viable es cada propuesta? — Contraste con datos reales
-[La sección MÁS IMPORTANTE. Contrasta cada propuesta contra lo que dicen CARF, MFMP y DANE entre los fragmentos. Cita la fuente institucional en cada juicio de viabilidad. Si falta el dato institucional para juzgar algo, dilo en vez de inventarlo.]
+## 4. ¿Qué tan viable es cada propuesta? — Análisis en 4 dimensiones
+[La sección MÁS IMPORTANTE. Para CADA candidato, evalúa la viabilidad de sus propuestas de {tema} en estas CUATRO dimensiones. En cada dimensión da un VEREDICTO explícito —viable, condicionada, inviable o sin datos— seguido de una justificación de 1-2 frases que CITE la fuente institucional concreta. Si no hay fragmento institucional para juzgar una dimensión, escribe "sin datos" en vez de inventar.
+
+Usa EXACTAMENTE este formato (una línea con el nombre del candidato y luego 4 bullets):
+
+Iván Cepeda:
+- Fiscal — [veredicto]: ¿hay financiamiento?, ¿respeta la regla fiscal?, ¿requiere reforma tributaria o nueva deuda? (cita CARF / MFMP 2025 / DANE)
+- Política — [veredicto]: ¿puede pasar por el Congreso?, ¿requiere ley o acto legislativo?, ¿hay mayorías? (cita MOE / composición del Congreso)
+- Administrativa — [veredicto]: ¿se puede implementar en 4 años con la institucionalidad existente, o hay que crearla? (cita capacidad institucional / estructura del Estado)
+- Judicial — [veredicto]: ¿es constitucional?, ¿hay jurisprudencia que la respalde o bloquee? (cita marco constitucional / Corte Constitucional)
+
+Abelardo de la Espriella:
+- Fiscal — [veredicto]: ... (mismo criterio)
+- Política — [veredicto]: ...
+- Administrativa — [veredicto]: ...
+- Judicial — [veredicto]: ...
+
+Mantén la regla de sesgo de formato al comparar. No inventes veredictos sin respaldo en los fragmentos: ante la duda, "sin datos".
+
+IMPORTANTE para la dimensión Judicial: NO infieras "viable" por ausencia de objeciones. Solo da un veredicto distinto de "sin datos" si entre los fragmentos hay jurisprudencia concreta (sentencias, Corte Constitucional, marco constitucional específico) que respalde o bloquee la propuesta. Si no la hay —que es lo habitual—, escribe "sin datos" y dilo con honestidad.]
 
 ## 5. Contraste objetivo entre candidatos
 [Comparación directa y neutral. Aplica la regla de sesgo de formato cuando compares especificidad.]
@@ -129,11 +147,22 @@ def generar(slug, engine, client):
     cepeda   = engine.search(query, top_k=7, candidato="ivan-cepeda")
     abelardo = engine.search(query, top_k=7, candidato="abelardo")
 
+    # Recuperamos referencia para las 4 dimensiones de viabilidad, no solo la
+    # fiscal: fiscal (CARF/MFMP/DANE), política (MOE/Congreso), administrativa
+    # (capacidad institucional / Estado) y judicial (marco constitucional).
     realidad = dedup(
         engine.search(f"{nombre} {kw}", top_k=6, tipo="referencia")
         + engine.search(
             f"sostenibilidad fiscal déficit regla fiscal deuda pobreza informalidad cifras {kw}",
             top_k=6, tipo="referencia",
+        )
+        + engine.search(
+            f"viabilidad política Congreso mayorías MOE composición trámite legislativo ley acto legislativo {kw}",
+            top_k=4, tipo="referencia",
+        )
+        + engine.search(
+            f"capacidad institucional implementación constitucionalidad Corte Constitucional jurisprudencia estructura del Estado {kw}",
+            top_k=4, tipo="referencia",
         )
     )
 
@@ -154,7 +183,7 @@ def generar(slug, engine, client):
         model=GROQ_MODEL,
         messages=[{"role": "system", "content": SYSTEM},
                   {"role": "user", "content": user_prompt}],
-        temperature=0.2, max_tokens=4000,
+        temperature=0.2, max_tokens=5000,   # +1000 vs v3: la sección 4 ahora es 4 dims × 2 candidatos
     )
     content = resp.choices[0].message.content.strip()
 

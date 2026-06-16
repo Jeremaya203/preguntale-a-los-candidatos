@@ -235,6 +235,9 @@ function AnalysisContent({text}:{text:string}){
   return(
     <div style={{fontSize:'13px',lineHeight:1.8,color:'#B0B0C4'}}>
       {text.split('\n').map((line,i)=>{
+        if(line.startsWith('### '))
+          return<div key={i} style={{fontFamily:'var(--pixel)',fontSize:'6px',color:'#C8A050',
+            marginTop:12,marginBottom:6,lineHeight:1.8}}>{line.slice(4)}</div>;
         if(line.startsWith('## '))
           return<div key={i} style={{fontFamily:'var(--pixel)',fontSize:'7px',color:'#F0A020',
             marginTop:20,marginBottom:8,lineHeight:1.8}}>{line.slice(3)}</div>;
